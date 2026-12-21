@@ -1,0 +1,46 @@
+{
+  "period": "2026-10",
+  "catalog_hash": "sha256:2e6f3680178cc28ff25ffb8eac02946ccc41b3441606822811b17d98636d8c43",
+  "source_url": "https://docs.google.com/spreadsheets/d/1nkxU-gHNJbY7SKbBrv4huxePlAT4CZ5KJX4Z3F7pUSE/gviz/tq?tqx=out:csv",
+  "source_hash": "sha256:d33422908a6cc4983c821d400a2cc39ae2dae510bf5e326ccbeb76871a60c00a",
+  "fetched_at": "2026-10-15T15:00:04.365936+00:00",
+  "counts": {
+    "rows_total": 199,
+    "in_scope_rows": 199,
+    "units_by_country_engine": {
+      "CO": {
+        "chatgpt_search": 129,
+        "google_aio": 120
+      },
+      "MX": {
+        "chatgpt_search": 303,
+        "google_aio": 300
+      },
+      "DO": {
+        "chatgpt_search": 96,
+        "google_aio": 90
+      },
+      "CR": {
+        "chatgpt_search": 69,
+        "google_aio": 66
+      }
+    },
+    "units_total": 1173
+  },
+  "units_total": 1173,
+  "countries": [
+    "CO",
+    "MX",
+    "DO",
+    "CR"
+  ],
+  "engines": [
+    "chatgpt_search",
+    "google_aio"
+  ],
+  "priority": "P1",
+  "files": [
+    "catalog.csv",
+    "catalog.csv.sha256"
+  ]
+}

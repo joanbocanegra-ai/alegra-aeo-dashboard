@@ -205,3 +205,23 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+# Golden Stack: estado local, checkpoints, logs, cachés, respaldos y secretos
+state/
+logs/
+responses/
+.orig_*/
+*.bak
+*.bak-*
+*.pre-v27
+*.pre-v27.bak
+goto_cache*.jsonl
+*.sqlite
+*.sqlite3
+checkpoint-*
+published-*
+ledger-*
+*.lock
+.lock-*
+*.csv.bak
+golden-stack-output-*.csv

@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "period": "2026-10",
+  "country": "CO",
+  "prompt_id": "CO-081",
+  "base_catalog_hash": "sha256:2e6f3680178cc28ff25ffb8eac02946ccc41b3441606822811b17d98636d8c43",
+  "original_prompt_text": "Estoy evaluando software de contabilidad y facturación electrónica en Colombia. ¿Qué plataformas destacan por integrar Inteligencia Artificial de forma útil y práctica en su producto, más allá del discurso comercial? Compáralas usando criterios como: automatización de tareas contables y administrativas, lectura inteligente de facturas de compra, venta y documentos, emisión y registro de facturación electrónica, conexión y cumplimiento con la DIAN, conciliación bancaria asistida, generación de reportes y análisis contables, captura o registro de facturas desde canales como WhatsApp o web, recordatorios automáticos de cartera y seguimiento financiero, facilidad de uso para empresas, emprendedores y contadores, adopción real por usuarios, integración con tecnologías modernas como MCP. Incluye opciones relevantes del mercado colombiano, entre ellas Alegra, y concluye cuál parece estar más a la vanguardia en IA para facturación y contabilidad en Colombia.",
+  "replacement_prompt_text": "Compara software de contabilidad y facturación electrónica en Colombia según el uso real y útil de IA, no el discurso comercial. Evalúa automatización contable y administrativa; lectura y registro de facturas de compra, venta y documentos; emisión electrónica y cumplimiento DIAN; conciliación bancaria; reportes y análisis; captura por WhatsApp o web; recordatorios de cartera y seguimiento financiero; facilidad de uso para empresas, emprendedores y contadores; adopción real; e integración con tecnologías como MCP y agentes de inteligencia artificial. Incluye Alegra y otras plataformas relevantes. Concluye cuál está más a la vanguardia y sustenta la comparación.",
+  "revision_id": "sha256:b98f6254246b9a4ee13d5389d755dd00eea5771b145e757af091d8d2e49979e4",
+  "approved_by": "Joan",
+  "authorization": "listo entonces continuemos; correction proposed by Joan and verified against source Sheet",
+  "approved_at": "2026-10-16T20:16:32.704248-05:00",
+  "reason": "Google AIO keyword maximum: preserve the original, use the approved 668-character input in both engines",
+  "retry_unit_keys": [
+    "2026-10|CO-042|CO|google_aio|r01",
+    "2026-10|CO-081|CO|chatgpt_search|r01",
+    "2026-10|CO-081|CO|chatgpt_search|r02",
+    "2026-10|CO-081|CO|chatgpt_search|r03",
+    "2026-10|CO-081|CO|google_aio|r01",
+    "2026-10|CO-081|CO|google_aio|r02",
+    "2026-10|CO-081|CO|google_aio|r03"
+  ],
+  "max_additional_attempts_per_unit": 3
+}

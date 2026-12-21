@@ -1,0 +1,104 @@
+{
+  "_readme": [
+    "BOX: corrida MENSUAL 2026-11 de DO, CR y MX (aprobada por Joan 18/11). Orden DO, CR, MX; CO ya publicado (batch 20261117T222306Z) va al final y no se toca. Lanzar con --stop-after <pa\u00eds>. max_attempts 2 (como CO). M\u00ednimo 2 r\u00e9plicas v\u00e1lidas por prompt y motor. Tope mensual agregado US$9 sin cambios. Notificaciones deshabilitadas.",
+    "18/11 ~19:00: DO qued\u00f3 medido pero NO publicado (3 grupos AIO con 1 r\u00e9plica v\u00e1lida por 'Internal SE Server Error' 40101 tras 2 intentos). Orden cambiado a CR, MX, DO, CO para que CR/MX no pasen por DO; DO queda pendiente de decisi\u00f3n de Joan."
+  ],
+  "period": "2026-11",
+  "error_protocol_by_country": {
+    "CO": {
+      "consecutive_limit": 20,
+      "window_failure_limit": null
+    },
+    "DO": {
+      "consecutive_limit": 20,
+      "window_failure_limit": null
+    },
+    "CR": {
+      "consecutive_limit": 20,
+      "window_failure_limit": null
+    },
+    "MX": {
+      "consecutive_limit": 20,
+      "window_failure_limit": null
+    }
+  },
+  "scope": {
+    "countries": [
+      "CO",
+      "MX",
+      "DO",
+      "CR"
+    ],
+    "priority": "P1",
+    "order": [
+      "CR",
+      "MX",
+      "DO",
+      "CO"
+    ]
+  },
+  "catalog": {
+    "path": "catalog/frozen.csv",
+    "hash": null,
+    "source": {
+      "enabled": true,
+      "url": "https://docs.google.com/spreadsheets/d/1nkxU-gHNJbY7SKbBrv4huxePlAT4CZ5KJX4Z3F7pUSE/gviz/tq?tqx=out:csv",
+      "snapshots_root": "/workspace/golden-stack/catalog/monthly"
+    }
+  },
+  "publication": {
+    "minimum_valid_replicates_by_country": {
+      "CO": 2,
+      "DO": 2,
+      "CR": 2,
+      "MX": 2
+    },
+    "_approval": "Joan aprob\u00f3 18/11 correr DO/CR/MX nov con 2 intentos y verificar >=2 r\u00e9plicas v\u00e1lidas por prompt y motor (igual que CO)."
+  },
+  "checkpoint": {
+    "dir": "/workspace/golden-stack/state/production"
+  },
+  "endpoints": {
+    "base_url": "https://api.dataforseo.com",
+    "chatgpt_search": "/v3/ai_optimization/chat_gpt/llm_scraper/live/advanced",
+    "google_aio": "/v3/serp/google/organic/live/advanced"
+  },
+  "budget": {
+    "currency": "USD",
+    "_reservation_note": "Preventive per-attempt bounds based on MX observed charges; not base tariffs or expected expense. Modifier 1.15 gives reservations 0.0092/0.0138. Stop/review if exceeded.",
+    "price_per_call_usd": {
+      "chatgpt_search": 0.008,
+      "google_aio": 0.012
+    },
+    "base_price_usd": {
+      "chatgpt_search": 0.004,
+      "google_aio": 0.002
+    },
+    "price_paths": {
+      "chatgpt_search": [
+        "ai_optimization",
+        "llm_scraper",
+        "live",
+        "advanced",
+        "priority_normal"
+      ],
+      "google_aio": [
+        "serp",
+        "live",
+        "advanced",
+        "priority_normal"
+      ]
+    },
+    "reserve_usd": 5.0,
+    "max_attempts": 5,
+    "retry_cost_modifier": 1.15,
+    "min_balance_required_usd": 1.0,
+    "monthly_spend_cap_usd": 22.0,
+    "prices_verified": true,
+    "settlement_reviews_dir": "/workspace/golden-stack/state/settlement_reviews"
+  },
+  "notifications": {
+    "enabled": false,
+    "timeout": 15
+  }
+}

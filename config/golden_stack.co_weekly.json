@@ -1,0 +1,111 @@
+{
+  "_readme": [
+    "BOX: cadencia SEMANAL sólo CO (piloto 18/11–15/12/2026). period='current-week' se resuelve a la semana ISO actual (hora Colombia), p. ej. 2026-W48. Reutiliza el catálogo MENSUAL del mes del lunes. Lanzar con --stop-after CO. max_attempts 2 (aprobado por Joan 18/11). Tope semanal US$6.0 (cabe la reserva de peor caso de CO ≈ US$5.69) + tope mensual agregado US$9 (mensual + semanas del mes). Notificaciones deshabilitadas. MX/DO/CR siguen mensuales (no se miden en periodos semanales). Tras publicar, liquida automáticamente reserva − costo confirmado (closed_run_settlement); el agregado mensual = confirmado liquidado + reservas abiertas.",
+    "22/12/2026 (Vania aprobó 3 corridas sin intervención manual: 22/12, 29/12, 05/01, mismos topes): budget.max_attempts 2→4 = TOTAL de intentos por consulta (acumulado entre relanzamientos); gate_attempts=2 mantiene la cota de preflight de antes (≈US$5.69) porque el tope real se aplica en CADA intento (ledger.reserve con cap: un reintento que pasaría el tope semanal US$6 / mensual US$9 NO se envía). Reintentos con espera exponencial entre rondas: 30s·2^(n-1), máx 240s, ±20% jitter. Disparo: tools/weekly_co.sh → gs_automation.auto_run (reanuda el lote incompleto con el mismo batch_id)."
+  ],
+  "period": "current-week",
+  "error_protocol_by_country": {
+    "CO": {
+      "consecutive_limit": 20,
+      "window_failure_limit": null
+    }
+  },
+  "scope": {
+    "countries": [
+      "CO",
+      "MX",
+      "DO",
+      "CR"
+    ],
+    "priority": "P1",
+    "order": [
+      "CO",
+      "MX",
+      "DO",
+      "CR"
+    ]
+  },
+  "catalog": {
+    "path": "catalog/frozen.csv",
+    "hash": null,
+    "source": {
+      "enabled": true,
+      "url": "https://docs.google.com/spreadsheets/d/1nkxU-gHNJbY7SKbBrv4huxePlAT4CZ5KJX4Z3F7pUSE/gviz/tq?tqx=out:csv",
+      "snapshots_root": "/workspace/golden-stack/catalog/monthly"
+    }
+  },
+  "publication": {
+    "minimum_valid_replicates_by_country": {
+      "CO": 2
+    },
+    "_approval": "CO publica con mínimo 2 réplicas válidas por prompt y motor (aprobado por Joan); semanal igual que mensual.",
+    "co_weekly_publish_exclusion": {
+      "enabled": true,
+      "effective_from_period": "2026-W52",
+      "max_excluded_pairs": 2,
+      "max_excluded_share": 0.05,
+      "_approval": "15/12/2026 Vania: 'Aplica en Colombia la regla de exclusión como en México desde el 22/12'. Desde 2026-W52 (22/12), si el lote CO semanal queda incompleto sin intentos disponibles (failed_no_progress), se excluyen los pares prompt×motor con menos de 2 réplicas válidas (máx. 2 pares y máx. 5 % de los pares) y se publica si la compuerta pasa. Equivale a mx_publish_exclusion (MX 2026-11). Lo aplica gs_automation/auto_run.py; no cambia max_attempts ni topes."
+    }
+  },
+  "checkpoint": {
+    "dir": "/workspace/golden-stack/state/production"
+  },
+  "endpoints": {
+    "base_url": "https://api.dataforseo.com",
+    "chatgpt_search": "/v3/ai_optimization/chat_gpt/llm_scraper/live/advanced",
+    "google_aio": "/v3/serp/google/organic/live/advanced"
+  },
+  "budget": {
+    "currency": "USD",
+    "_reservation_note": "Preventive per-attempt bounds based on MX observed charges; not base tariffs or expected expense. Modifier 1.15 gives reservations 0.0092/0.0138. Stop/review if exceeded.",
+    "price_per_call_usd": {
+      "chatgpt_search": 0.008,
+      "google_aio": 0.012
+    },
+    "base_price_usd": {
+      "chatgpt_search": 0.004,
+      "google_aio": 0.002
+    },
+    "price_paths": {
+      "chatgpt_search": [
+        "ai_optimization",
+        "llm_scraper",
+        "live",
+        "advanced",
+        "priority_normal"
+      ],
+      "google_aio": [
+        "serp",
+        "live",
+        "advanced",
+        "priority_normal"
+      ]
+    },
+    "reserve_usd": 5.0,
+    "max_attempts": 4,
+    "retry_cost_modifier": 1.15,
+    "min_balance_required_usd": 1.0,
+    "monthly_spend_cap_usd": 9.0,
+    "prices_verified": true,
+    "weekly_spend_cap_usd": 6.0,
+    "auto_settle_after_publish": true,
+    "settlement_reviews_dir": "/workspace/golden-stack/state/settlement_reviews",
+    "weekly_monthly_cap_scope": "weekly_countries",
+    "_weekly_monthly_cap_scope_approval": "24/11/2026: Vania ('Apruebo cerrar las reservas de MX, DO y CR y que el tope cuente solo a CO') y Joan ('Soy Joan y lo apruebo'). El subtope mensual US$9 del semanal cuenta solo CO; topes sin cambios (semanal 6, mensual 9). Corridas mensuales siguen sumando los 4 países.",
+    "gate_attempts": 2,
+    "backoff_base_seconds": 30,
+    "backoff_factor": 2,
+    "backoff_max_seconds": 240,
+    "backoff_jitter": 0.2
+  },
+  "notifications": {
+    "enabled": false,
+    "timeout": 15
+  },
+  "cadence": {
+    "weekly_countries": [
+      "CO"
+    ],
+    "allow_existing_week_batch": false
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "_readme": [
+    "Config de EJEMPLO del runner seguro (sin secretos).",
+    "1) Copia a config/golden_stack.monitor.json",
+    "2) El catálogo mensual se obtiene del Sheet automáticamente con catalog.source.enabled=true",
+    "3) --prepare-catalog permite probar esa lectura gratuita; el hash se enlaza automáticamente",
+    "4) Verifica price_per_call_usd en la página de precios / panel de DataForSEO y pon prices_verified=true",
+    "NO inventes precios: si no los verificas, deja prices_verified=false (el runner se niega a ejecutar)."
+  ],
+  "period": null,
+  "scope": {
+    "countries": ["CO", "MX", "DO", "CR"],
+    "priority": "P1",
+    "_order_note": "Orden SECUENCIAL de ejecución (debe ser permutación exacta de los 4 países).",
+    "order": ["MX", "CO", "DO", "CR"]
+  },
+  "catalog": {
+    "path": "catalog/frozen.csv",
+    "hash": null,
+    "source": {
+      "enabled": true,
+      "url": "https://docs.google.com/spreadsheets/d/1nkxU-gHNJbY7SKbBrv4huxePlAT4CZ5KJX4Z3F7pUSE/gviz/tq?tqx=out:csv",
+      "snapshots_root": "catalog/monthly"
+    }
+  },
+  "checkpoint": {
+    "dir": "state"
+  },
+  "endpoints": {
+    "base_url": "https://api.dataforseo.com",
+    "chatgpt_search": "/v3/ai_optimization/chat_gpt/llm_scraper/live/advanced",
+    "google_aio": "/v3/serp/google/organic/live/advanced"
+  },
+  "budget": {
+    "currency": "USD",
+    "_prices_note": "REEMPLAZA con los precios reales por llamada, verificados por el operador.",
+    "price_per_call_usd": {
+      "chatgpt_search": 0.0,
+      "google_aio": 0.0
+    },
+    "_base_price_note": "Base DOCUMENTADA por motor (sin modificadores), para reconciliar con user_data.price. ChatGPT Live Advanced 0.004; Google Organic Live Advanced 0.002 (AIO asíncrono +0.002 ⇒ cota efectiva 0.004).",
+    "base_price_usd": {
+      "chatgpt_search": 0.004,
+      "google_aio": 0.002
+    },
+    "_price_paths_note": "Ruta de claves dentro de user_data.price para localizar el costo del motor. Verifica contra la respuesta real.",
+    "price_paths": {
+      "chatgpt_search": ["ai_optimization", "llm_scraper", "live", "advanced", "priority_normal"],
+      "google_aio": ["serp", "live", "advanced", "priority_normal"]
+    },
+    "reserve_usd": 5.0,
+    "max_attempts": 3,
+    "retry_cost_modifier": 1.15,
+    "min_balance_required_usd": 1.0,
+    "_cap_note": "Tope de gasto ACUMULADO (mensual) propuesto: 20.00 USD. Durable entre reanudaciones. Reconfirmar antes de autorizar.",
+    "monthly_spend_cap_usd": 20.0,
+    "prices_verified": false
+  },
+  "notifications": {
+    "enabled": false
+  }
+}
