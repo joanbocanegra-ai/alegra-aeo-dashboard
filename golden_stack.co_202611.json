@@ -1,0 +1,88 @@
+{
+  "_readme": [
+    "CO-only 2026-11 measurement approved by Joan (2026-11-17). Launch: python -m gs_automation.sequential_cli --config config\\golden_stack.co_202611.json --period 2026-11 --run --stop-after CO.",
+    "Order CO first + --stop-after CO: MX/DO/CR are not touched. Notifications disabled. Cap USD9, max_attempts 3, CO publication minimum 2 valid replicates."
+  ],
+  "period": "2026-11",
+  "error_protocol_by_country": {
+    "CO": {
+      "consecutive_limit": 20,
+      "window_failure_limit": null
+    }
+  },
+  "scope": {
+    "countries": [
+      "CO",
+      "MX",
+      "DO",
+      "CR"
+    ],
+    "priority": "P1",
+    "order": [
+      "CO",
+      "MX",
+      "DO",
+      "CR"
+    ]
+  },
+  "catalog": {
+    "path": "catalog/frozen.csv",
+    "hash": null,
+    "source": {
+      "enabled": true,
+      "url": "https://docs.google.com/spreadsheets/d/1nkxU-gHNJbY7SKbBrv4huxePlAT4CZ5KJX4Z3F7pUSE/gviz/tq?tqx=out:csv",
+      "snapshots_root": "C:\\Users\\Joan\\Cowork\\Automatizaciones\\Monitoreo LLMs\\catalog\\monthly"
+    }
+  },
+  "publication": {
+    "minimum_valid_replicates_by_country": {
+      "CO": 2
+    },
+    "_approval": "User explicitly approved only CO publication at minimum 2 valid replicates per prompt/enabled engine, retaining frozen target 3. DO/CR remain strict and unauthorized."
+  },
+  "checkpoint": {
+    "dir": "C:\\Users\\Joan\\Cowork\\Automatizaciones\\Monitoreo LLMs\\state\\production"
+  },
+  "endpoints": {
+    "base_url": "https://api.dataforseo.com",
+    "chatgpt_search": "/v3/ai_optimization/chat_gpt/llm_scraper/live/advanced",
+    "google_aio": "/v3/serp/google/organic/live/advanced"
+  },
+  "budget": {
+    "currency": "USD",
+    "_reservation_note": "Preventive per-attempt bounds based on MX observed charges; not base tariffs or expected expense. Modifier 1.15 gives reservations 0.0092/0.0138. Stop/review if exceeded.",
+    "price_per_call_usd": {
+      "chatgpt_search": 0.008,
+      "google_aio": 0.012
+    },
+    "base_price_usd": {
+      "chatgpt_search": 0.004,
+      "google_aio": 0.002
+    },
+    "price_paths": {
+      "chatgpt_search": [
+        "ai_optimization",
+        "llm_scraper",
+        "live",
+        "advanced",
+        "priority_normal"
+      ],
+      "google_aio": [
+        "serp",
+        "live",
+        "advanced",
+        "priority_normal"
+      ]
+    },
+    "reserve_usd": 5.0,
+    "max_attempts": 3,
+    "retry_cost_modifier": 1.15,
+    "min_balance_required_usd": 1.0,
+    "monthly_spend_cap_usd": 9.0,
+    "prices_verified": true
+  },
+  "notifications": {
+    "enabled": false,
+    "timeout": 15
+  }
+}

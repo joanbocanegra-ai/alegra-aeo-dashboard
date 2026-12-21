@@ -1,0 +1,54 @@
+{
+  "_note": "Fixture de PRUEBA. Forma tomada de la documentación PÚBLICA de DataForSEO (v3/appendix/user_data). Sin credenciales ni datos reales de ninguna cuenta.",
+  "version": "0.1.20260101",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "tasks_count": 1,
+  "tasks_error": 0,
+  "tasks": [
+    {
+      "id": "00000000-0000-0000-0000-000000000000",
+      "status_code": 20000,
+      "status_message": "Ok.",
+      "result_count": 1,
+      "path": ["v3", "appendix", "user_data"],
+      "data": {"api": "appendix", "function": "user_data"},
+      "result": [
+        {
+          "login": "test-fixture@example.invalid",
+          "timezone": "UTC",
+          "rates": {
+            "limits": {"day": {"serp": {"task_post": 0}}},
+            "statistics": {"day": {"serp": {"task_post": 5, "value": "2026-10-01"}}}
+          },
+          "money": {
+            "total": 1.0,
+            "balance": 42.5,
+            "limits": {
+              "day": {
+                "serp": {"task_post": 0, "live": {"advanced": 0}},
+                "total": 0
+              }
+            },
+            "statistics": {
+              "day": {
+                "serp": {"task_post": 0, "live": {"advanced": 0}, "total": 0, "value": "2026-10-01"}
+              }
+            }
+          },
+          "price": {
+            "serp": {
+              "google": {
+                "organic": {
+                  "advanced": {
+                    "live": {"regular": {"cost": 0.002, "cost_type": "per_request"}}
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
